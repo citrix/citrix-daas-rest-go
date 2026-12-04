@@ -25,6 +25,8 @@ type ZoneDetailResponseModel struct {
 	Name string `json:"Name"`
 	// Description of the zone.
 	Description NullableString `json:"Description,omitempty"`
+	// Administrative scopes which the zone is part of.
+	Scopes []ScopeResponseModel `json:"Scopes,omitempty"`
 	// Indicates whether the zone is the primary zone for the site.  Resources in the site default to the primary zone if not set otherwise.
 	IsPrimary bool `json:"IsPrimary"`
 	// The flag to indicate whether the zone is healthy.
@@ -149,6 +151,39 @@ func (o *ZoneDetailResponseModel) SetDescriptionNil() {
 // UnsetDescription ensures that no value is present for Description, not even an explicit nil
 func (o *ZoneDetailResponseModel) UnsetDescription() {
 	o.Description.Unset()
+}
+
+// GetScopes returns the Scopes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ZoneDetailResponseModel) GetScopes() []ScopeResponseModel {
+	if o == nil {
+		var ret []ScopeResponseModel
+		return ret
+	}
+	return o.Scopes
+}
+
+// GetScopesOk returns a tuple with the Scopes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ZoneDetailResponseModel) GetScopesOk() ([]ScopeResponseModel, bool) {
+	if o == nil || IsNil(o.Scopes) {
+		return nil, false
+	}
+	return o.Scopes, true
+}
+
+// HasScopes returns a boolean if a field has been set.
+func (o *ZoneDetailResponseModel) HasScopes() bool {
+	if o != nil && !IsNil(o.Scopes) {
+		return true
+	}
+
+	return false
+}
+
+// SetScopes gets a reference to the given []ScopeResponseModel and assigns it to the Scopes field.
+func (o *ZoneDetailResponseModel) SetScopes(v []ScopeResponseModel) {
+	o.Scopes = v
 }
 
 // GetIsPrimary returns the IsPrimary field value
@@ -362,6 +397,9 @@ func (o ZoneDetailResponseModel) ToMap() (map[string]interface{}, error) {
 	toSerialize["Name"] = o.Name
 	if o.Description.IsSet() {
 		toSerialize["Description"] = o.Description.Get()
+	}
+	if o.Scopes != nil {
+		toSerialize["Scopes"] = o.Scopes
 	}
 	toSerialize["IsPrimary"] = o.IsPrimary
 	if !IsNil(o.IsHealthy) {

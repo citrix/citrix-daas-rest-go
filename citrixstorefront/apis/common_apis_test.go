@@ -69,6 +69,35 @@ func TestBuildAuthEscapesCredentials(t *testing.T) {
 	}
 }
 
+func TestBuildAuthWithoutCredentialsOmitsCredentialArgument(t *testing.T) {
+	testCases := []struct {
+		name       string
+		remoteHost string
+		disableSSL bool
+		expected   string
+	}{
+		{"ComputerName", "host", false, "-ComputerName  'host'"},
+		{"ConnectionUri", "https://host", false, "-ConnectionUri 'https://host' -Authentication Negotiate"},
+		{"ConnectionUri skipping SSL checks", "https://host", true, "-ConnectionUri 'https://host' -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck) -Authentication Negotiate"},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := BuildAuth(tc.remoteHost, "", "", tc.disableSSL); got != tc.expected {
+				t.Errorf("BuildAuth() = %q, want %q", got, tc.expected)
+			}
+		})
+	}
+}
+
+func TestBuildAuthWithCredentialsIncludesCredentialArgument(t *testing.T) {
+	auth := BuildAuth("https://host", "admin", "secret", true)
+
+	if !strings.Contains(auth, "-Credential ( New-Object -TypeName System.Management.Automation.PSCredential  -ArgumentList 'admin',(ConvertTo-SecureString -Force -AsPlainText 'secret') )") {
+		t.Errorf("BuildAuth did not include the credential argument: %s", auth)
+	}
+}
+
 func TestStructToStringEscapesNullableString(t *testing.T) {
 	model := models.CreateSTFDeploymentRequestModel{}
 	model.SetHostBaseUrl(injection)

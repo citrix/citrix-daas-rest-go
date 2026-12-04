@@ -435409,6 +435409,9 @@ components:
       description: Request object for creation of zones.
       example:
         Description: Description
+        Scopes:
+        - Scopes
+        - Scopes
         ResourceLocation: ResourceLocation
         Metadata:
         - Value: Value
@@ -435441,6 +435444,17 @@ components:
             $ref: '#/components/schemas/NameValueStringPairModel'
           nullable: true
           title: "NameValueStringPairModel[]"
+          type: array
+        Scopes:
+          description: |-
+            Administrative scopes which the newly created zone will be part of.
+            Optional.  If not specified, the zone will be part of only the `All` scope.
+            Note: all objects are implicitly part of the `All` scope and cannot be removed from it.
+          items:
+            title: String
+            type: string
+          nullable: true
+          title: "String[]"
           type: array
       required:
       - Name
@@ -443401,6 +443415,9 @@ components:
       description: Model for editing zone.
       example:
         Description: Description
+        Scopes:
+        - Scopes
+        - Scopes
         Metadata:
         - Value: Value
           Name: Name
@@ -443419,6 +443436,18 @@ components:
           nullable: true
           title: String
           type: string
+        Scopes:
+          description: |-
+            Administrative scopes which the zone should be a part of.
+            If not specified, don't change.
+            If specified, *all* desired scopes must be listed.  Any scope that the delivery
+            group was part of previously, but which is not passed, will be removed.
+          items:
+            title: String
+            type: string
+          nullable: true
+          title: "String[]"
+          type: array
         Metadata:
           description: The new metadata of the zone.
           items:
@@ -486865,6 +486894,25 @@ components:
           Name: Name
         Description: Description
         LastStateChangeTimeInUtc: LastStateChangeTimeInUtc
+        Scopes:
+        - Uid: 1
+          TenantId: TenantId
+          Description: Description
+          IsAllScope: true
+          TenantName: TenantName
+          IsTenantScope: true
+          Id: Id
+          IsBuiltIn: true
+          Name: Name
+        - Uid: 1
+          TenantId: TenantId
+          Description: Description
+          IsAllScope: true
+          TenantName: TenantName
+          IsTenantScope: true
+          Id: Id
+          IsBuiltIn: true
+          Name: Name
         ResourceLocation:
           Uid: 0
           Id: Id
@@ -487185,6 +487233,25 @@ components:
       example:
         Description: Description
         LastStateChangeTimeInUtc: LastStateChangeTimeInUtc
+        Scopes:
+        - Uid: 1
+          TenantId: TenantId
+          Description: Description
+          IsAllScope: true
+          TenantName: TenantName
+          IsTenantScope: true
+          Id: Id
+          IsBuiltIn: true
+          Name: Name
+        - Uid: 1
+          TenantId: TenantId
+          Description: Description
+          IsAllScope: true
+          TenantName: TenantName
+          IsTenantScope: true
+          Id: Id
+          IsBuiltIn: true
+          Name: Name
         ResourceLocation:
           Uid: 0
           Id: Id
@@ -487214,6 +487281,13 @@ components:
           nullable: true
           title: String
           type: string
+        Scopes:
+          description: Administrative scopes which the zone is part of.
+          items:
+            $ref: '#/components/schemas/ScopeResponseModel'
+          nullable: true
+          title: "ScopeResponseModel[]"
+          type: array
         IsPrimary:
           description: |-
             Indicates whether the zone is the primary zone for the site.  Resources
@@ -487255,6 +487329,25 @@ components:
         Items:
         - Description: Description
           LastStateChangeTimeInUtc: LastStateChangeTimeInUtc
+          Scopes:
+          - Uid: 1
+            TenantId: TenantId
+            Description: Description
+            IsAllScope: true
+            TenantName: TenantName
+            IsTenantScope: true
+            Id: Id
+            IsBuiltIn: true
+            Name: Name
+          - Uid: 1
+            TenantId: TenantId
+            Description: Description
+            IsAllScope: true
+            TenantName: TenantName
+            IsTenantScope: true
+            Id: Id
+            IsBuiltIn: true
+            Name: Name
           ResourceLocation:
             Uid: 0
             Id: Id
@@ -487270,6 +487363,25 @@ components:
           Name: Name
         - Description: Description
           LastStateChangeTimeInUtc: LastStateChangeTimeInUtc
+          Scopes:
+          - Uid: 1
+            TenantId: TenantId
+            Description: Description
+            IsAllScope: true
+            TenantName: TenantName
+            IsTenantScope: true
+            Id: Id
+            IsBuiltIn: true
+            Name: Name
+          - Uid: 1
+            TenantId: TenantId
+            Description: Description
+            IsAllScope: true
+            TenantName: TenantName
+            IsTenantScope: true
+            Id: Id
+            IsBuiltIn: true
+            Name: Name
           ResourceLocation:
             Uid: 0
             Id: Id

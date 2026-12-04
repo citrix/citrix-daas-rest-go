@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** | ID of the zone. | 
 **Name** | **string** | Name of the zone. | 
 **Description** | Pointer to **NullableString** | Description of the zone. | [optional] 
+**Scopes** | Pointer to [**[]ScopeResponseModel**](ScopeResponseModel.md) | Administrative scopes which the zone is part of. | [optional] 
 **IsPrimary** | **bool** | Indicates whether the zone is the primary zone for the site.  Resources in the site default to the primary zone if not set otherwise. | 
 **IsHealthy** | Pointer to **bool** | The flag to indicate whether the zone is healthy. | [optional] 
 **LastStateChangeTimeInUtc** | Pointer to **NullableString** | The LastStateChangeTimeInUtc of the zone. | [optional] 
@@ -107,6 +108,41 @@ HasDescription returns a boolean if a field has been set.
 `func (o *ZoneResponseModel) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetScopes
+
+`func (o *ZoneResponseModel) GetScopes() []ScopeResponseModel`
+
+GetScopes returns the Scopes field if non-nil, zero value otherwise.
+
+### GetScopesOk
+
+`func (o *ZoneResponseModel) GetScopesOk() (*[]ScopeResponseModel, bool)`
+
+GetScopesOk returns a tuple with the Scopes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopes
+
+`func (o *ZoneResponseModel) SetScopes(v []ScopeResponseModel)`
+
+SetScopes sets Scopes field to given value.
+
+### HasScopes
+
+`func (o *ZoneResponseModel) HasScopes() bool`
+
+HasScopes returns a boolean if a field has been set.
+
+### SetScopesNil
+
+`func (o *ZoneResponseModel) SetScopesNil(b bool)`
+
+ SetScopesNil sets the value for Scopes to be an explicit nil
+
+### UnsetScopes
+`func (o *ZoneResponseModel) UnsetScopes()`
+
+UnsetScopes ensures that no value is present for Scopes, not even an explicit nil
 ### GetIsPrimary
 
 `func (o *ZoneResponseModel) GetIsPrimary() bool`
