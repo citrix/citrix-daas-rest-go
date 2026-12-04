@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **NullableString** | The new name of the zone. Zone names are unique across the site. | [optional] 
 **Description** | Pointer to **NullableString** | The new description of the zone. | [optional] 
+**Scopes** | Pointer to **[]string** | Administrative scopes which the zone should be a part of. If not specified, don&#39;t change. If specified, *all* desired scopes must be listed.  Any scope that the delivery group was part of previously, but which is not passed, will be removed. | [optional] 
 **Metadata** | Pointer to [**[]NameValueStringPairModel**](NameValueStringPairModel.md) | The new metadata of the zone. | [optional] 
 
 ## Methods
@@ -97,6 +98,41 @@ HasDescription returns a boolean if a field has been set.
 `func (o *EditZoneRequestModel) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetScopes
+
+`func (o *EditZoneRequestModel) GetScopes() []string`
+
+GetScopes returns the Scopes field if non-nil, zero value otherwise.
+
+### GetScopesOk
+
+`func (o *EditZoneRequestModel) GetScopesOk() (*[]string, bool)`
+
+GetScopesOk returns a tuple with the Scopes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopes
+
+`func (o *EditZoneRequestModel) SetScopes(v []string)`
+
+SetScopes sets Scopes field to given value.
+
+### HasScopes
+
+`func (o *EditZoneRequestModel) HasScopes() bool`
+
+HasScopes returns a boolean if a field has been set.
+
+### SetScopesNil
+
+`func (o *EditZoneRequestModel) SetScopesNil(b bool)`
+
+ SetScopesNil sets the value for Scopes to be an explicit nil
+
+### UnsetScopes
+`func (o *EditZoneRequestModel) UnsetScopes()`
+
+UnsetScopes ensures that no value is present for Scopes, not even an explicit nil
 ### GetMetadata
 
 `func (o *EditZoneRequestModel) GetMetadata() []NameValueStringPairModel`

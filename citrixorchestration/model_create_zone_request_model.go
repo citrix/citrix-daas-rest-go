@@ -27,6 +27,8 @@ type CreateZoneRequestModel struct {
 	ResourceLocation NullableString `json:"ResourceLocation,omitempty"`
 	// The metadata of the Zone.
 	Metadata []NameValueStringPairModel `json:"Metadata,omitempty"`
+	// Administrative scopes which the newly created zone will be part of. Optional.  If not specified, the zone will be part of only the `All` scope. Note: all objects are implicitly part of the `All` scope and cannot be removed from it.
+	Scopes []string `json:"Scopes,omitempty"`
 }
 
 type _CreateZoneRequestModel CreateZoneRequestModel
@@ -192,6 +194,39 @@ func (o *CreateZoneRequestModel) SetMetadata(v []NameValueStringPairModel) {
 	o.Metadata = v
 }
 
+// GetScopes returns the Scopes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateZoneRequestModel) GetScopes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Scopes
+}
+
+// GetScopesOk returns a tuple with the Scopes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateZoneRequestModel) GetScopesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Scopes) {
+		return nil, false
+	}
+	return o.Scopes, true
+}
+
+// HasScopes returns a boolean if a field has been set.
+func (o *CreateZoneRequestModel) HasScopes() bool {
+	if o != nil && !IsNil(o.Scopes) {
+		return true
+	}
+
+	return false
+}
+
+// SetScopes gets a reference to the given []string and assigns it to the Scopes field.
+func (o *CreateZoneRequestModel) SetScopes(v []string) {
+	o.Scopes = v
+}
+
 func (o CreateZoneRequestModel) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -211,6 +246,9 @@ func (o CreateZoneRequestModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Metadata != nil {
 		toSerialize["Metadata"] = o.Metadata
+	}
+	if o.Scopes != nil {
+		toSerialize["Scopes"] = o.Scopes
 	}
 	return toSerialize, nil
 }

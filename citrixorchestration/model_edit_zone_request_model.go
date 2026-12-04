@@ -23,6 +23,8 @@ type EditZoneRequestModel struct {
 	Name NullableString `json:"Name,omitempty"`
 	// The new description of the zone.
 	Description NullableString `json:"Description,omitempty"`
+	// Administrative scopes which the zone should be a part of. If not specified, don't change. If specified, *all* desired scopes must be listed.  Any scope that the delivery group was part of previously, but which is not passed, will be removed.
+	Scopes []string `json:"Scopes,omitempty"`
 	// The new metadata of the zone.
 	Metadata []NameValueStringPairModel `json:"Metadata,omitempty"`
 }
@@ -130,6 +132,39 @@ func (o *EditZoneRequestModel) UnsetDescription() {
 	o.Description.Unset()
 }
 
+// GetScopes returns the Scopes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EditZoneRequestModel) GetScopes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Scopes
+}
+
+// GetScopesOk returns a tuple with the Scopes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EditZoneRequestModel) GetScopesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Scopes) {
+		return nil, false
+	}
+	return o.Scopes, true
+}
+
+// HasScopes returns a boolean if a field has been set.
+func (o *EditZoneRequestModel) HasScopes() bool {
+	if o != nil && !IsNil(o.Scopes) {
+		return true
+	}
+
+	return false
+}
+
+// SetScopes gets a reference to the given []string and assigns it to the Scopes field.
+func (o *EditZoneRequestModel) SetScopes(v []string) {
+	o.Scopes = v
+}
+
 // GetMetadata returns the Metadata field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *EditZoneRequestModel) GetMetadata() []NameValueStringPairModel {
 	if o == nil {
@@ -178,6 +213,9 @@ func (o EditZoneRequestModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Description.IsSet() {
 		toSerialize["Description"] = o.Description.Get()
+	}
+	if o.Scopes != nil {
+		toSerialize["Scopes"] = o.Scopes
 	}
 	if o.Metadata != nil {
 		toSerialize["Metadata"] = o.Metadata

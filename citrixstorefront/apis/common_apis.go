@@ -31,18 +31,21 @@ func BuildAuth(remoteCompName string, username string, password string, disableS
 	}
 
 	escapedRemoteCompName := escapePowerShellSingleQuote(remoteCompName)
-	escapedUsername := escapePowerShellSingleQuote(username)
-	escapedPassword := escapePowerShellSingleQuote(password)
+
+	// Omitting -Credential makes PowerShell remoting authenticate as the current Windows identity (Kerberos or NTLM).
+	credentialArg := ""
+	if username != "" {
+		credentialArg = fmt.Sprintf(" -Credential ( New-Object -TypeName System.Management.Automation.PSCredential  -ArgumentList '%s',(ConvertTo-SecureString -Force -AsPlainText '%s') )", escapePowerShellSingleQuote(username), escapePowerShellSingleQuote(password))
+	}
 
 	if strings.Contains(remoteCompName, "https") {
+		sessionOptionArg := ""
 		if disableSSL {
-			return fmt.Sprintf("-ConnectionUri '%s' -Credential ( New-Object -TypeName System.Management.Automation.PSCredential  -ArgumentList '%s',(ConvertTo-SecureString -Force -AsPlainText '%s') ) -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck) -Authentication Negotiate", escapedRemoteCompName, escapedUsername, escapedPassword)
-		} else {
-			return fmt.Sprintf("-ConnectionUri '%s' -Credential ( New-Object -TypeName System.Management.Automation.PSCredential  -ArgumentList '%s',(ConvertTo-SecureString -Force -AsPlainText '%s') )  -Authentication Negotiate", escapedRemoteCompName, escapedUsername, escapedPassword)
+			sessionOptionArg = " -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck -SkipRevocationCheck)"
 		}
-	} else {
-		return fmt.Sprintf("-ComputerName  '%s' -Credential ( New-Object -TypeName System.Management.Automation.PSCredential  -ArgumentList '%s',(ConvertTo-SecureString -Force -AsPlainText '%s') )", escapedRemoteCompName, escapedUsername, escapedPassword)
+		return fmt.Sprintf("-ConnectionUri '%s'%s%s -Authentication Negotiate", escapedRemoteCompName, credentialArg, sessionOptionArg)
 	}
+	return fmt.Sprintf("-ComputerName  '%s'%s", escapedRemoteCompName, credentialArg)
 }
 
 func ExecuteCommand(credential string, command string, args ...string) ([]byte, error) {
